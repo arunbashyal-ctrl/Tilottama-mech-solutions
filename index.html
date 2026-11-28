@@ -1,2 +1,485 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GearForge Machinery | Industrial Mechanical Components</title>
+<meta name="description" content="Browse bearings, pumps, gears, conveyors, valves, motors and couplings used in plant and industrial systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Roboto+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1114; --panel:#181b20; --panel2:#20242b; --line:#323843;
+  --steel:#b8c1cc; --text:#e6e9ed; --muted:#9aa4b0;
+  --accent:#f2a900; --accent2:#ff6a1a; --ok:#4cc38a; --err:#ff6b6b;
+  --head:'Rajdhani','Arial Narrow',Arial,sans-serif;
+  --mono:'Roboto Mono',Consolas,monospace;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --nav-h:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:var(--nav-h)}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:32px 32px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#000;padding:8px 14px;z-index:200;font-weight:600}
+.skip:focus{left:8px}
+.container{width:min(1180px,92%);margin-inline:auto}
 
-<h1> greetings of the day</h1>
+/* Header */
+header{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;background:rgba(15,17,20,.92);
+  backdrop-filter:blur(8px);border-bottom:2px solid var(--line);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.55)}
+header .container{display:flex;align-items:center;justify-content:space-between;height:100%}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.6rem;letter-spacing:.06em;text-transform:uppercase}
+.brand svg{width:34px;height:34px;color:var(--accent);animation:spin 14s linear infinite}
+.brand span{color:var(--accent)}
+nav ul{display:flex;gap:6px;list-style:none}
+nav a.nav-link{display:block;padding:10px 20px;font-family:var(--head);font-weight:600;font-size:1.05rem;letter-spacing:.12em;
+  text-transform:uppercase;text-decoration:none;color:var(--steel);border:1px solid transparent;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.25s}
+nav a.nav-link:hover{color:#fff;background:var(--panel2)}
+nav a.nav-link.active{color:#111;background:linear-gradient(135deg,var(--accent),#ffd25e)}
+.menu-btn{display:none;width:46px;height:46px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:11px;right:11px;height:3px;background:var(--steel);border-radius:2px;transition:.3s}
+.menu-btn span:nth-child(1){top:14px}.menu-btn span:nth-child(2){top:21px}.menu-btn span:nth-child(3){top:28px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg);background:var(--accent)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){top:21px;transform:rotate(-45deg);background:var(--accent)}
+
+/* Hero */
+.hero{min-height:100vh;padding-top:calc(var(--nav-h) + 40px);display:flex;align-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 80% 30%,rgba(242,169,0,.12),transparent 55%)}
+.hero .container{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:40px}
+.tag{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.tag::before{content:"";width:34px;height:2px;background:var(--accent)}
+h1{font-family:var(--head);font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;text-transform:uppercase;margin:16px 0 20px;letter-spacing:.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--steel);max-width:54ch;font-size:1.08rem}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-block;padding:14px 28px;font-family:var(--head);font-weight:700;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;border:2px solid var(--accent);cursor:pointer;transition:.25s;background:none;color:var(--text);
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn.primary{background:var(--accent);color:#111}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(242,169,0,.25)}
+.btn.primary:hover{background:#ffc43a}
+.stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:40px;padding-top:24px;border-top:1px dashed var(--line)}
+.stats b{display:block;font-family:var(--head);font-size:2rem;color:var(--accent);line-height:1}
+.stats small{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.gear-art{position:relative;aspect-ratio:1;max-width:460px;margin-inline:auto;width:100%}
+.gear-art svg{position:absolute;color:var(--steel)}
+.g1{width:68%;left:0;top:6%;animation:spin 24s linear infinite}
+.g2{width:46%;right:0;top:0;color:var(--accent)!important;animation:spin 16s linear infinite reverse}
+.g3{width:38%;right:12%;bottom:2%;opacity:.8;animation:spin 13s linear infinite}
+.readout{position:absolute;left:0;bottom:0;font-family:var(--mono);font-size:.72rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:10px;line-height:1.7}
+.rivet{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#e8edf3,#5d6672);box-shadow:0 1px 2px #000}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sections */
+section{padding:96px 0;position:relative}
+.sec-head{margin-bottom:48px;max-width:680px}
+h2{font-family:var(--head);font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;letter-spacing:.04em;margin-top:8px}
+.sec-head p{color:var(--muted);margin-top:10px}
+.divider{height:14px;background:repeating-linear-gradient(45deg,var(--accent) 0 14px,#15171b 14px 28px);opacity:.85}
+
+/* Products */
+#products{background:linear-gradient(180deg,rgba(24,27,32,.6),rgba(15,17,20,0))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;list-style:none}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:26px;position:relative;
+  transition:transform .3s,border-color .3s,box-shadow .3s;height:100%;display:flex;flex-direction:column}
+.card::before,.card::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#e8edf3,#5d6672)}
+.card::before{top:9px;left:9px}.card::after{top:9px;right:9px}
+.card:hover,.card:focus-within{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 1px rgba(242,169,0,.3)}
+.icon{width:58px;height:58px;color:var(--accent);margin:8px 0 14px;transition:transform .6s}
+.card:hover .icon{transform:rotate(90deg)}
+.card h3{font-family:var(--head);font-size:1.5rem;text-transform:uppercase;letter-spacing:.05em}
+.card p{color:var(--steel);font-size:.95rem;margin:8px 0 16px}
+.specs{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px;font-family:var(--mono);font-size:.76rem}
+.specs div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.specs dt{color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.specs dd{color:var(--text);text-align:right}
+.note{margin-top:30px;font-family:var(--mono);font-size:.78rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:14px}
+
+/* Contact */
+.contact-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.info{background:var(--panel);border:1px solid var(--line);padding:32px}
+.info h3,.formbox h3{font-family:var(--head);text-transform:uppercase;font-size:1.5rem;letter-spacing:.05em;margin-bottom:18px}
+.info ul{list-style:none;display:grid;gap:18px}
+.info li{display:flex;gap:14px}
+.info li b{display:block;font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase}
+.info li span{color:var(--steel)}
+.dot{flex:none;width:12px;height:12px;margin-top:7px;background:var(--accent);transform:rotate(45deg)}
+.formbox{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:32px}
+.field{margin-bottom:20px}
+label{display:block;font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 14px;background:#0c0e11;border:1px solid var(--line);color:var(--text);font:inherit;border-radius:2px;transition:.2s}
+input:hover,select:hover,textarea:hover{border-color:var(--muted)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,169,0,.25)}
+textarea{min-height:130px;resize:vertical}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err)}
+.error{display:block;color:var(--err);font-size:.82rem;min-height:1.2em;margin-top:5px}
+.status{margin-top:16px;padding:14px;border:1px solid var(--ok);color:var(--ok);background:rgba(76,195,138,.08);display:none}
+.status.show{display:block}
+
+footer{border-top:2px solid var(--line);padding:30px 0;text-align:center;font-family:var(--mono);font-size:.78rem;color:var(--muted);background:#0b0c0e}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero .container,.contact-wrap{grid-template-columns:1fr}
+  .gear-art{max-width:340px;order:-1}
+  .hero{min-height:auto}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  nav{position:absolute;top:var(--nav-h);left:0;right:0;background:#121418;border-bottom:2px solid var(--accent);
+    max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s ease,visibility .4s}
+  nav.open{max-height:320px;visibility:visible}
+  nav ul{flex-direction:column;padding:12px 4%;gap:4px}
+  nav a.nav-link{clip-path:none;padding:14px 16px;border-left:4px solid transparent}
+  nav a.nav-link.active{border-left-color:#fff}
+  section{padding:70px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="top">
+  <div class="container">
+    <a class="brand" href="#home" aria-label="GearForge Machinery home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M44 4h12l3 12a34 34 0 0 1 9 4l11-6 8 8-6 11a34 34 0 0 1 4 9l12 3v12l-12 3a34 34 0 0 1-4 9l6 11-8 8-11-6a34 34 0 0 1-9 4l-3 12H44l-3-12a34 34 0 0 1-9-4l-11 6-8-8 6-11a34 34 0 0 1-4-9L3 56V44l12-3a34 34 0 0 1 4-9l-6-11 8-8 11 6a34 34 0 0 1 9-4zM50 34a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+      Gear<span>Forge</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav" aria-label="Primary">
+      <ul>
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#products">Products</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div>
+        <p class="tag">Industrial Machinery Components</p>
+        <h1 id="hero-title">Power the plant. <em>Move the world.</em></h1>
+        <p class="lead">GearForge Machinery presents core mechanical components used every day across process plants, factories and utility systems: bearings, pumps, gears, valves, conveyors, motors and couplings, described with practical engineering data.</p>
+        <div class="cta">
+          <a class="btn primary" href="#products">Browse Products</a>
+          <a class="btn" href="#contact">Request a Quote</a>
+        </div>
+        <div class="stats" aria-label="Catalogue summary">
+          <div><b>8</b><small>Product families</small></div>
+          <div><b>24/7</b><small>Duty-ready designs</small></div>
+          <div><b>±0.01</b><small>mm precision parts</small></div>
+        </div>
+      </div>
+      <div class="gear-art" aria-hidden="true">
+        <svg class="g1" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M44 4h12l3 12a34 34 0 0 1 9 4l11-6 8 8-6 11a34 34 0 0 1 4 9l12 3v12l-12 3a34 34 0 0 1-4 9l6 11-8 8-11-6a34 34 0 0 1-9 4l-3 12H44l-3-12a34 34 0 0 1-9-4l-11 6-8-8 6-11a34 34 0 0 1-4-9L3 56V44l12-3a34 34 0 0 1 4-9l-6-11 8-8 11 6a34 34 0 0 1 9-4z"/><circle cx="50" cy="50" r="16" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>
+        <svg class="g2" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" d="M44 4h12l3 12a34 34 0 0 1 9 4l11-6 8 8-6 11a34 34 0 0 1 4 9l12 3v12l-12 3a34 34 0 0 1-4 9l6 11-8 8-11-6a34 34 0 0 1-9 4l-3 12H44l-3-12a34 34 0 0 1-9-4l-11 6-8-8 6-11a34 34 0 0 1-4-9L3 56V44l12-3a34 34 0 0 1 4-9l-6-11 8-8 11 6a34 34 0 0 1 9-4z"/><circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+        <svg class="g3" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" d="M44 4h12l3 12a34 34 0 0 1 9 4l11-6 8 8-6 11a34 34 0 0 1 4 9l12 3v12l-12 3a34 34 0 0 1-4 9l6 11-8 8-11-6a34 34 0 0 1-9 4l-3 12H44l-3-12a34 34 0 0 1-9-4l-11 6-8-8 6-11a34 34 0 0 1-4-9L3 56V44l12-3a34 34 0 0 1 4-9l-6-11 8-8 11 6a34 34 0 0 1 9-4z"/></svg>
+        <span class="rivet" style="left:2%;top:2%"></span><span class="rivet" style="right:2%;bottom:30%"></span>
+        <div class="readout">RPM &nbsp;&nbsp;: <span id="rpm">1480</span><br>TORQUE: NOMINAL<br>STATUS: RUNNING</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="products" aria-labelledby="products-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="tag">Catalogue</p>
+        <h2 id="products-title">Plant &amp; Industrial Products</h2>
+        <p>Typical component families found in day-to-day industrial systems. Figures are representative ranges for general guidance, not guaranteed ratings for any specific model.</p>
+      </div>
+      <ul class="grid">
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="10"/><circle cx="32" cy="14" r="3"/><circle cx="32" cy="50" r="3"/><circle cx="14" cy="32" r="3"/><circle cx="50" cy="32" r="3"/></svg>
+          <h3>Ball &amp; Roller Bearings</h3>
+          <p>Support rotating shafts and reduce friction in motors, gearboxes, fans and conveyor rollers.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Chrome steel</dd></div>
+            <div><dt>Application</dt><dd>Shafts, gearboxes</dd></div>
+            <div><dt>Bore range</dt><dd>10–200 mm</dd></div>
+            <div><dt>Speed</dt><dd>Up to ~10,000 rpm</dd></div>
+          </dl>
+        </article></li>
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="30" cy="34" r="18"/><path d="M30 20v28M16 34h28M48 22h12v8H48M6 50h10"/></svg>
+          <h3>Centrifugal Pumps</h3>
+          <p>Move water, coolant and light process fluids through cooling loops, boiler feed and transfer lines.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Cast iron / SS 304</dd></div>
+            <div><dt>Application</dt><dd>Fluid transfer</dd></div>
+            <div><dt>Flow</dt><dd>5–500 m³/h</dd></div>
+            <div><dt>Head</dt><dd>Up to ~80 m</dd></div>
+          </dl>
+        </article></li>
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M26 6h12l2 7 6 3 7-3 6 6-4 7 2 6 7 2v10l-7 2-2 6 4 7-6 6-7-4-6 3-2 7H26l-2-7-6-3-7 4-6-6 4-7-2-6-7-2V30l7-2 2-6-4-7 6-6 7 3 6-3z" transform="scale(.9) translate(4 4)"/><circle cx="32" cy="32" r="8"/></svg>
+          <h3>Spur &amp; Helical Gears</h3>
+          <p>Transmit torque and change speed between parallel shafts in drives, hoists and machine tools.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Alloy steel, case-hardened</dd></div>
+            <div><dt>Application</dt><dd>Speed reduction</dd></div>
+            <div><dt>Module</dt><dd>1–10 mm</dd></div>
+            <div><dt>Efficiency</dt><dd>~96–98% per stage</dd></div>
+          </dl>
+        </article></li>
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="4" y="22" width="56" height="20" rx="10"/><circle cx="14" cy="32" r="4"/><circle cx="50" cy="32" r="4"/><path d="M4 50h56M10 56h44"/></svg>
+          <h3>Belt Conveyors</h3>
+          <p>Carry bulk or packaged material continuously across production, packing and loading areas.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Steel frame, rubber belt</dd></div>
+            <div><dt>Application</dt><dd>Material handling</dd></div>
+            <div><dt>Belt width</dt><dd>400–1200 mm</dd></div>
+            <div><dt>Speed</dt><dd>0.2–3 m/s</dd></div>
+          </dl>
+        </article></li>
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 40h56M12 40V28h40v12M32 28V14M22 14h20M10 28H4M60 28h-6"/><path d="M20 40l12 14 12-14"/></svg>
+          <h3>Gate &amp; Globe Valves</h3>
+          <p>Isolate or regulate flow in steam, water, oil and air piping across the plant.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Carbon steel / bronze</dd></div>
+            <div><dt>Application</dt><dd>Flow isolation</dd></div>
+            <div><dt>Size</dt><dd>DN15–DN300</dd></div>
+            <div><dt>Pressure</dt><dd>PN16–PN40 typical</dd></div>
+          </dl>
+        </article></li>
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="12" y="16" width="34" height="32" rx="4"/><path d="M46 26h10v12H46M12 24H6v16h6M20 16v-6h18v6M20 48v6M38 48v6M20 24v16M28 24v16M36 24v16"/></svg>
+          <h3>AC Induction Motors</h3>
+          <p>Drive pumps, fans, compressors and conveyors with simple, robust three-phase operation.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Cast iron frame</dd></div>
+            <div><dt>Application</dt><dd>General drives</dd></div>
+            <div><dt>Power</dt><dd>0.37–160 kW</dd></div>
+            <div><dt>Speed</dt><dd>750–3000 rpm</dd></div>
+          </dl>
+        </article></li>
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="4" y="22" width="22" height="20" rx="2"/><rect x="38" y="22" width="22" height="20" rx="2"/><path d="M26 28h12M26 36h12M10 22v-6M20 22v-6M44 22v-6M54 22v-6"/></svg>
+          <h3>Flexible Couplings</h3>
+          <p>Join two shafts while absorbing minor misalignment, shock and vibration between motor and load.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Steel hubs, elastomer</dd></div>
+            <div><dt>Application</dt><dd>Motor–pump drives</dd></div>
+            <div><dt>Torque</dt><dd>10–5000 N·m</dd></div>
+            <div><dt>Misalignment</dt><dd>Up to ~1° angular</dd></div>
+          </dl>
+        </article></li>
+        <li class="reveal"><article class="card">
+          <svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="6" y="22" width="40" height="20" rx="2"/><path d="M46 28h8v8h-8M54 32h6M16 22v20M26 22v20M6 50h40M10 56h32"/></svg>
+          <h3>Hydraulic Cylinders</h3>
+          <p>Convert fluid pressure into linear force for presses, lifts, clamps and material handling equipment.</p>
+          <dl class="specs">
+            <div><dt>Material</dt><dd>Honed steel tube</dd></div>
+            <div><dt>Application</dt><dd>Linear actuation</dd></div>
+            <div><dt>Bore</dt><dd>40–250 mm</dd></div>
+            <div><dt>Pressure</dt><dd>Up to ~250 bar</dd></div>
+          </dl>
+        </article></li>
+      </ul>
+      <p class="note reveal">Specifications are indicative. Confirm duty, dimensions and operating limits with the manufacturer datasheet before selection or installation.</p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="tag">Get in touch</p>
+        <h2 id="contact-title">Contact Engineering Desk</h2>
+        <p>Tell us about your application, duty conditions or part requirements and we will respond with next steps.</p>
+      </div>
+      <div class="contact-wrap">
+        <aside class="info reveal" aria-label="Contact details">
+          <h3>Workshop &amp; Office</h3>
+          <ul>
+            <li><i class="dot"></i><div><b>Address</b><span>Industrial Area, Plot 12<br>Butwal, Lumbini Province</span></div></li>
+            <li><i class="dot"></i><div><b>Email</b><span>sales@gearforge.example</span></div></li>
+            <li><i class="dot"></i><div><b>Phone</b><span>+977 000 000 0000</span></div></li>
+            <li><i class="dot"></i><div><b>Hours</b><span>Sun–Fri, 9:00–17:00</span></div></li>
+          </ul>
+        </aside>
+        <div class="formbox reveal">
+          <h3>Send an Enquiry</h3>
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" aria-describedby="nameErr" required>
+              <span class="error" id="nameErr" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" aria-describedby="emailErr" required>
+              <span class="error" id="emailErr" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="interest">Product of interest</label>
+              <select id="interest" name="interest" aria-describedby="interestErr" required>
+                <option value="">Select a product…</option>
+                <option>Bearings</option><option>Pumps</option><option>Gears</option>
+                <option>Conveyors</option><option>Valves</option><option>Motors</option>
+                <option>Couplings</option><option>Hydraulic Cylinders</option>
+              </select>
+              <span class="error" id="interestErr" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="message">Message <span id="count" style="float:right;color:var(--muted)">0 / 500</span></label>
+              <textarea id="message" name="message" maxlength="500" aria-describedby="messageErr" required></textarea>
+              <span class="error" id="messageErr" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn primary">Send Enquiry</button>
+            <p class="status" id="status" role="status" tabindex="-1"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">&copy; <span id="year"></span> GearForge Machinery &middot; Mechanical components for industry &middot; Demo website</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$(function () {
+  var $header = $('header'), $nav = $('#mainNav'), $btn = $('#menuBtn'),
+      $links = $('.nav-link'), navH = 68;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('#year').text(new Date().getFullYear());
+
+  /* Mobile menu */
+  function setMenu(open) {
+    $nav.toggleClass('open', open);
+    $btn.attr('aria-expanded', open);
+  }
+  $btn.on('click', function () { setMenu(!$nav.hasClass('open')); });
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape' && $nav.hasClass('open')) { setMenu(false); $btn.focus(); }
+  });
+  $(document).on('click', function (e) {
+    if ($nav.hasClass('open') && !$(e.target).closest('header').length) setMenu(false);
+  });
+  $(window).on('resize', function () { if (window.innerWidth > 760) setMenu(false); });
+
+  /* Smooth scrolling for in-page links */
+  $('a[href^="#"]').on('click', function (e) {
+    var id = this.getAttribute('href');
+    if (id.length < 2) return;
+    var $t = $(id);
+    if (!$t.length) return;
+    e.preventDefault();
+    setMenu(false);
+    var top = id === '#home' ? 0 : $t.offset().top - navH + 1;
+    $('html, body').stop().animate({ scrollTop: top }, reduce ? 0 : 700, 'swing', function () {
+      if (history.replaceState) history.replaceState(null, '', id);
+      $t.attr('tabindex', '-1').trigger('focus');
+    });
+  });
+
+  /* Scroll spy + header shadow */
+  var $secs = $('#home, #products, #contact');
+  function onScroll() {
+    var y = $(window).scrollTop();
+    $header.toggleClass('scrolled', y > 10);
+    var current = 'home', pos = y + navH + 120;
+    $secs.each(function () { if (pos >= $(this).offset().top) current = this.id; });
+    if (y + $(window).height() >= $(document).height() - 4) current = 'contact';
+    $links.each(function () {
+      var on = this.getAttribute('href') === '#' + current;
+      $(this).toggleClass('active', on);
+      if (on) this.setAttribute('aria-current', 'page'); else this.removeAttribute('aria-current');
+    });
+  }
+  var ticking = false;
+  $(window).on('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); }
+  });
+  onScroll();
+
+  /* Reveal on scroll */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { $(en.target).addClass('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    $('.reveal').each(function () { io.observe(this); });
+  } else { $('.reveal').addClass('in'); }
+
+  /* Fluctuating RPM readout */
+  if (!reduce) {
+    setInterval(function () { $('#rpm').text(1480 + Math.round((Math.random() - 0.5) * 12)); }, 1200);
+  }
+
+  /* Form validation */
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var rules = {
+    name: function (v) { return v.trim().length < 2 ? 'Please enter your full name (2+ characters).' : ''; },
+    email: function (v) { return !v.trim() ? 'Email is required.' : (!emailRe.test(v.trim()) ? 'Enter a valid email address.' : ''); },
+    interest: function (v) { return !v ? 'Please choose a product.' : ''; },
+    message: function (v) { return v.trim().length < 10 ? 'Message must be at least 10 characters.' : ''; }
+  };
+  function check(id) {
+    var $f = $('#' + id), msg = rules[id]($f.val());
+    $f.closest('.field').toggleClass('invalid', !!msg);
+    $f.attr('aria-invalid', !!msg);
+    $('#' + id + 'Err').text(msg);
+    return !msg;
+  }
+  $.each(rules, function (id) {
+    $('#' + id).on('blur change', function () { check(id); })
+               .on('input', function () { if ($(this).closest('.field').hasClass('invalid')) check(id); });
+  });
+  $('#message').on('input', function () { $('#count').text(this.value.length + ' / 500'); });
+
+  $('#contactForm').on('submit', function (e) {
+    e.preventDefault();
+    var $status = $('#status').removeClass('show');
+    var firstBad = null;
+    $.each(rules, function (id) { if (!check(id) && !firstBad) firstBad = id; });
+    if (firstBad) { $('#' + firstBad).trigger('focus'); return; }
+    var name = $('#name').val().trim().split(' ')[0];
+    var $submit = $(this).find('button[type=submit]').prop('disabled', true).text('Sending…');
+    setTimeout(function () {
+      $submit.prop('disabled', false).text('Send Enquiry');
+      $status.text('Thank you, ' + name + '. Your enquiry has been recorded (demo only, no data was sent).')
+             .addClass('show').trigger('focus');
+      $('#contactForm')[0].reset();
+      $('#count').text('0 / 500');
+      $('.field').removeClass('invalid');
+      $('#contactForm [aria-invalid]').removeAttr('aria-invalid');
+    }, 600);
+  });
+});
+</script>
+</body>
+</html>
+```
